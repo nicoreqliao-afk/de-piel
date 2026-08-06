@@ -1,0 +1,10 @@
+# No subir al deploy de Railway
+node_modules
+.next
+.env.local
+.env
+data
+# PNG fuente pesados (el sitio usa los JPG optimizados de public/images)
+public/vitrina-neon-alt.png
+public/edificio-noche.png
+.claude

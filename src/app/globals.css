@@ -1,0 +1,265 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-graphite-950 text-white/80 antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #cda24a;
+    color: #0b0c0e;
+  }
+
+  /* Foco visible y elegante para navegación con teclado */
+  :focus-visible {
+    outline: 2px solid rgba(205, 162, 74, 0.75);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* Antetítulo dorado · con guion de oro como firma editorial */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-gold-300;
+  }
+  .eyebrow::before {
+    content: "";
+    height: 1px;
+    width: 1.5rem;
+    flex-shrink: 0;
+    background: linear-gradient(90deg, rgba(205, 162, 74, 0), #cda24a);
+  }
+
+  /* Enlace de navegación con subrayado dorado animado */
+  .nav-link {
+    @apply relative text-sm font-medium text-white/70 transition-colors hover:text-white;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.4rem;
+    height: 1.5px;
+    width: 0;
+    border-radius: 2px;
+    background-color: #cda24a;
+    transition: width 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  /* Botón primario · dorado con texto grafito */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-graphite-900 shadow-cta transition-all duration-200 hover:bg-gold-300 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300;
+  }
+
+  /* Botón secundario · contorno claro sobre fondo oscuro */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:border-gold-300/50 hover:bg-white/[0.08];
+  }
+
+  /* Botón sobre fondo oscuro (vidrio) */
+  .btn-on-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-all duration-200 hover:border-gold-300/50 hover:bg-white/[0.12];
+  }
+
+  .section {
+    @apply py-20 sm:py-28;
+  }
+
+  .h2 {
+    @apply font-display text-[1.8rem] font-semibold leading-tight tracking-tight text-white sm:text-[2.5rem] lg:text-[2.6rem];
+  }
+
+  /* Superficie de vidrio · tarjetas elegantes sobre el fondo oscuro */
+  .surface {
+    @apply rounded-3xl border border-white/10 bg-graphite-950/80 backdrop-blur-md shadow-[0_18px_50px_-26px_rgba(0,0,0,0.85)];
+  }
+  .surface-hover {
+    @apply transition-all duration-200 hover:-translate-y-1 hover:border-gold-300/40 hover:bg-white/[0.06];
+  }
+
+  /* Chip de ícono dorado sobre oscuro */
+  .icon-chip {
+    @apply flex items-center justify-center rounded-2xl border border-gold-300/20 bg-gold-400/[0.08] text-gold-300;
+  }
+
+  /* ---------- Panel de administración (tema claro) ---------- */
+  .adm-card {
+    @apply rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm;
+  }
+  .adm-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-neutral-500;
+  }
+  .adm-input {
+    @apply w-full rounded-xl border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-400/30;
+  }
+  .adm-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-graphite-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-graphite-700 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .adm-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:bg-neutral-50;
+  }
+  .adm-danger {
+    @apply inline-flex items-center justify-center rounded-full border border-red-200 bg-red-50 px-3.5 py-1.5 text-xs font-semibold text-red-600 transition-colors hover:border-red-300 hover:bg-red-100;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .grid-dots {
+    background-image: radial-gradient(rgba(205, 162, 74, 0.14) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .rule-gold {
+    background-image: linear-gradient(90deg, transparent, #cda24a, transparent);
+  }
+  /* Texto con acabado de oro pulido */
+  .text-gold-foil {
+    background-image: linear-gradient(180deg, #f5ebcf 0%, #dcbe6e 38%, #b7882f 72%, #dcbe6e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* ============================================================
+   Fondo ambiental "oro líquido" · grafito + dorado
+   Capa fija detrás de todo el sitio (ver <Atmosphere />).
+   ============================================================ */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(125% 85% at 50% -12%, #1b1d21 0%, #101114 46%, #0b0c0e 100%);
+}
+
+.atmosphere__aura {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.6;
+  will-change: transform;
+}
+.atmosphere__aura--1 {
+  width: 46rem;
+  height: 46rem;
+  top: -16rem;
+  left: -10rem;
+  background: radial-gradient(circle, rgba(205, 162, 74, 0.32), rgba(205, 162, 74, 0) 70%);
+  animation: aura-drift-1 24s ease-in-out infinite alternate;
+}
+.atmosphere__aura--2 {
+  width: 38rem;
+  height: 38rem;
+  top: 22%;
+  right: -13rem;
+  background: radial-gradient(circle, rgba(183, 136, 47, 0.28), rgba(183, 136, 47, 0) 70%);
+  animation: aura-drift-2 30s ease-in-out infinite alternate;
+}
+.atmosphere__aura--3 {
+  width: 44rem;
+  height: 44rem;
+  bottom: -18rem;
+  left: 28%;
+  background: radial-gradient(circle, rgba(149, 107, 35, 0.24), rgba(149, 107, 35, 0) 70%);
+  animation: aura-drift-3 34s ease-in-out infinite alternate;
+}
+
+/* Guilloché · filigrana fina de oro grabado (evoca la textura del logo) */
+.atmosphere__guilloche {
+  position: absolute;
+  inset: -20%;
+  background-image: repeating-linear-gradient(
+      115deg,
+      rgba(205, 162, 74, 0.05) 0px,
+      rgba(205, 162, 74, 0.05) 1px,
+      transparent 1px,
+      transparent 27px
+    ),
+    repeating-linear-gradient(
+      62deg,
+      rgba(205, 162, 74, 0.04) 0px,
+      rgba(205, 162, 74, 0.04) 1px,
+      transparent 1px,
+      transparent 27px
+    );
+  -webkit-mask-image: radial-gradient(72% 60% at 50% 28%, #000 0%, transparent 82%);
+  mask-image: radial-gradient(72% 60% at 50% 28%, #000 0%, transparent 82%);
+  opacity: 0.7;
+}
+
+/* Grano metálico fino (anti-banding + textura táctil) */
+.atmosphere__grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+}
+
+/* Viñeta · enfoca el contenido al centro */
+.atmosphere__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(115% 80% at 50% 38%, transparent 52%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+@keyframes aura-drift-1 {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(6rem, 3rem, 0) scale(1.12);
+  }
+}
+@keyframes aura-drift-2 {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  to {
+    transform: translate3d(-5rem, 2rem, 0) scale(0.92);
+  }
+}
+@keyframes aura-drift-3 {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.95);
+  }
+  to {
+    transform: translate3d(3rem, -4rem, 0) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmosphere__aura {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
